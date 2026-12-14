@@ -438,9 +438,19 @@ function layout(){
   GY=H*(land?.9:.93);CX=W*(land?.64:.5);
   B=land?Math.min(H/7.4,W/11):Math.min(W/5.3,(H-(SPOT?92:0))/(SPOT?13.8:12.5));
   TY=H*(land?.78:.845)-(SPOT&&!land?92:0);
+  // en vertical, que el ramo empiece debajo del mensaje completo (sea del largo que sea)
+  if(!land){const mb=msgBottom();if(mb>0)B=Math.max(W/9,Math.min(B,(TY-mb-6)/4.4))}
   const key=land?'L':'P';
   if(key!==layoutKey){layoutKey=key;build()}
   drawBg();
+}
+function msgBottom(){
+  try{texts}catch(e){return 0}
+  const c=msg.cloneNode(true);c.style.visibility='hidden';
+  c.querySelectorAll('p').forEach((p,i)=>{p.textContent=texts[i]||'';p.classList.remove('caret')});
+  document.body.appendChild(c);
+  const ps=c.querySelectorAll('p'),r=ps.length?ps[ps.length-1].getBoundingClientRect().bottom:0;
+  c.remove();return r;
 }
 function resize(){
   W=innerWidth;H=innerHeight;
@@ -700,6 +710,7 @@ cv.addEventListener('pointerdown',e=>{
 });
 addEventListener('resize',resize);
 resize();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(resize);
 requestAnimationFrame(frame);
 }
 </script>
