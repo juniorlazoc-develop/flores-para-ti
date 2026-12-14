@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Tarjeta animada de flores hecha en código: un ramo realista de lirios araña rojos que crece y florece sobre un fondo oscuro con luces desenfocadas y brillo suave, con pétalos que caen, música de piano estilo anime y un mensaje de ánimo que se escribe solo. Se abre con un botón y al tocar la pantalla caen más pétalos. Del estilo de las 'flores en código' que se regalan en redes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -59,17 +59,17 @@ body.sp #hint{bottom:98px}
 <canvas id="c" role="img" aria-label="Un ramo de lirios araña rojos con luces suaves de fondo"></canvas>
 
 <main id="msg">
-  <h1 id="ttl">Para Steffy</h1>
+  <h1 id="ttl">Para la Steffy</h1>
   <div class="jp">彼岸花 · lirio araña</div>
   <p>No se poq, pero hoy te vi tristona</p>
-  <p>y como vi tiktoks ques hoy se daban flores creo, te hice esto :c</p>
+  <p>y como vi tiktoks que hoy se daban flores creo, te hice esto :c</p>
   <p>Quise hacerte un ramo que nunca se marchite.</p>
-  <p>Es igual a la de tu tatuaje; ojalá te gusten.</p>
+  <p>Son iguales a la de tu tatuaje; ojalá te gusten.</p>
   <p>Son poquitas, pero son para que no te conformes con tan poco,</p>
-  <p>porque mereces muchísimo más.</p>
+  <p>Porque mereces muchísimo más.</p>
   <p class="hi">Conmigo ya no serás espectadora never de los nevers C:</p>
   <p class="last">No estás sola. Aquí estoy, siempre. ^^</p>
-  <p class="sig">Del Bobisimo C: XD).</p>
+  <p class="sig">Del Bobisimo C: XD</p>
 </main>
 <div id="vt" aria-hidden="true">彼岸花</div>
 <p id="hint">Toca la pantalla</p>
@@ -96,9 +96,22 @@ body.sp #hint{bottom:98px}
    ======================================================================== */
 const MUSICA={
   mp3:'',
-  spotify:'https://open.spotify.com/intl-es/track/7BqHUALzNBTanL6OvsqmC1?si=c9c4546b6f024efb',
+  spotify:'',
   volumen:.8
 };
+/* respaldo: si algo falla en algún celular, igual se muestra el mensaje */
+(function(){
+  const T=[...document.querySelectorAll('#msg p')].map(p=>p.textContent);
+  let done=false;
+  function rescue(){
+    if(done)return;done=true;
+    document.querySelectorAll('#msg p').forEach((p,i)=>{p.textContent=T[i];p.classList.remove('caret')});
+    document.getElementById('msg').classList.add('on');
+    document.getElementById('intro').classList.add('off');
+  }
+  addEventListener('error',e=>{if(!e.filename||e.filename===location.href)rescue()});
+  window.__rescue=rescue;
+})();
 </script>
 <script>
 {
