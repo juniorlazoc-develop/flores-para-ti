@@ -15,7 +15,23 @@ Busca el bloque `<main id="msg">`. Cada `<p>…</p>` es una línea que se escrib
 
 El texto de la portada está en `<h2>` dentro de `<div id="intro">`.
 
-## Cómo cambiar la música
+## Cómo poner tu propia música (mp3 o Spotify)
+
+Al inicio del código, busca `const MUSICA` y llena **una sola** de las dos opciones:
+
+```js
+const MUSICA={
+  mp3:'musica.mp3',   // archivo subido junto a index.html, o un enlace directo a un .mp3
+  spotify:'',         // o un enlace de Spotify: 'https://open.spotify.com/track/...'
+  volumen:.8
+};
+```
+
+- **mp3:** sube tu archivo al repositorio con el mismo nombre que pongas (por ejemplo `musica.mp3`). Empieza a sonar sola cuando ella toca "Ábrelo". Si el archivo no carga, suena el piano.
+- **Spotify:** copia el enlace de la canción, álbum o playlist (Compartir → Copiar enlace). Aparece un reproductor abajo y ella tiene que darle ▶; Spotify no deja que suene sola. Sin sesión de Spotify solo se escuchan 30 segundos.
+- **Si dejas las dos vacías,** suena el piano hecho con código.
+
+## Cómo cambiar el piano
 
 Busca `const MEL` (las notas de la melodía) y `const CHORDS` (los acordes).
 
